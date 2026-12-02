@@ -18,4 +18,15 @@ def vector_report(values: list[float]): #  -> dict
         }
 
 def change_vector(values: list[float]): # -> list[float]
-    retvector = np.array(values) 
+    retvector = values.copy()
+    retvector[2:5] = 99
+    retvector[::2] = -1
+    return retvector
+
+def cap_above(values: list[float], limit: float):  #-> list[float]
+    retvalues = np.array(values).copy()
+    retvalues[retvalues > limit] = limit
+    return retvalues
+
+def celsius_to_fahrenheit(values):
+    return np.array(values) * (9/5) + 32
