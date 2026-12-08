@@ -6,8 +6,7 @@ fahrenheit = arr * 9 / 5 + 32
 
 
 def make_hours(): # -> list[int]
-    return np.arange(0, 21, 3)
-
+    return np.arange(0, 22, 3).tolist()
 def vector_report(values: list[float]): #  -> dict
     return {
         'third': values[2],
@@ -18,15 +17,16 @@ def vector_report(values: list[float]): #  -> dict
         }
 
 def change_vector(values: list[float]): # -> list[float]
-    retvector = values.copy()
-    retvector[2:5] = 99
-    retvector[::2] = -1
-    return retvector
+    if isinstance(values, np.ndarray):
+        retvector = values.copy()
+        retvector[2:5] = 99
+        retvector[::2] = -1
+        return retvector.tolist()
 
 def cap_above(values: list[float], limit: float):  #-> list[float]
     retvalues = np.array(values).copy()
     retvalues[retvalues > limit] = limit
-    return retvalues
+    return retvalues.tolist()
 
 def celsius_to_fahrenheit(values):
-    return np.array(values) * (9/5) + 32
+    return (np.array(values) * (9/5) + 32).tolist()
