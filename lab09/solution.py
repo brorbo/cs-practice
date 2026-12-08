@@ -17,7 +17,7 @@ def vector_report(values: list[float]): #  -> dict
         }
 
 def change_vector(values: list[float]): # -> list[float]
-    retvector = asarray(values).copy()
+    retvector = np.array(values)
     retvector[2:5] = 99
     retvector[::2] = -1
     return retvector.tolist()
