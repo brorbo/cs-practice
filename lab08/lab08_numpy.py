@@ -8,11 +8,11 @@ print(table[1])          # строка с индексом 1
 print(table[:, 3])       # столбец с индексом 3
 print(table[:2, 1:3])    # первые две строки, столбцы 1 и 2
 
-hours = np.array(range(0, 22, 3))
-line = np.array([0, 0.25, 0.5, 0,75, 1])
-zeros = np.array([0]*6)
-unknown_table = np.array([[-1]*2]*3)
-identity = np.array([[1]*3]*3)
+hours = np.arange(0, 22, 3)
+line = np.linspace(0, 1, 5)
+zeros = np.zeros(6)
+unknown_table = np.full((2,3), -1)
+identity = np.full((3,3), 1)
 
 
 print(hours, hours.shape, hours.ndim, hours.size, hours.dtype, sep = '\n')
