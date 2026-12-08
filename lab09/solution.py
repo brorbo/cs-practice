@@ -17,11 +17,10 @@ def vector_report(values: list[float]): #  -> dict
         }
 
 def change_vector(values: list[float]): # -> list[float]
-    if isinstance(values, np.ndarray):
-        retvector = values.copy()
-        retvector[2:5] = 99
-        retvector[::2] = -1
-        return retvector.tolist()
+    retvector = asarray(values).copy()
+    retvector[2:5] = 99
+    retvector[::2] = -1
+    return retvector.tolist()
 
 def cap_above(values: list[float], limit: float):  #-> list[float]
     retvalues = np.array(values).copy()
