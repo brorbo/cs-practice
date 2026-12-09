@@ -1,0 +1,31 @@
+import numpy as np
+
+def make_table(rows: int, columns: int) -> list[list[int]]:
+    return np.arange(0, rows*columns-1).resize(rows, columns).tolist()
+
+def rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_start: int, column_stop: int) -> list[list[float]]:
+    return asarrange(matrix)[row_start:row_stop+1, column_start:column_stop+1].tolist()   
+
+def replace_rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_start: int, column_stop: int, value: float) -> list[list[float]]:
+    matrix2 = arrange(matrix).copy()
+    mstrix2[row_start:row_stop+1, column_start:column_stop+1] = value
+    return matrix2.tolist()
+
+def matrix_vector_product(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    return (asarrange(matrix) @ asarrange(vector)).tolist()  
+
+def matrix_multiply(left: list[list[float]], right: list[list[float]]) -> list[list[float]]:
+    return (asarrange(left) @ asarrange(right)).tolist()
+
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    
+
+def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    
+
+def tensor_channel_mean(tensor: list) -> list:
+    
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    
+
