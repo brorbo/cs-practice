@@ -1,0 +1,60 @@
+from load_data import load
+from collections import defaultdict
+
+test_csv = '''
+date,datetime,cash_type,money,coffee_name
+2025-02-08,2025-02-08 10:15:00,card,30.0,Latte
+2025-02-08,2025-02-08 10:30:00,cash,25.0,Americano
+2025-02-08,2025-02-08 11:15:00,card,30.0,Latte
+2025-02-08,2025-02-08 11:45:00,card,35.0,Cappuccino
+2025-02-08,2025-02-08 12:10:00,cash,25.0,Americano
+2025-02-08,2025-02-08 12:20:00,card,30.0,Latte
+2025-02-08,2025-02-08 12:40:00,cash,30.0,Latte
+2025-02-08,2025-02-08 13:05:00,card,35.0,Cappuccino
+'''
+
+data = load(test_csv)
+keys = [i for i in data[0]]
+sm_cash_drinks = defaultdict(int)
+mon03_cash = 0
+card_vs_cash = [[0, 'card'], [0, 'cash']]
+hour_n_drinks = {i: defaultdict(int) for i in range(0, 24)}
+
+for string in data:
+    sm_cash_drinks[string[keys[-1]]] += int(string[keys[3]])
+    if string[keys[0]].split('-')[1] == '03':
+        mon03_cash += string[keys[4]]
+    if string[keys[3]] == 'card': card_vs_cash[0][0] += 1
+    else: card_vs_cash[1][0] += 1
+    hour_n_drinks[string[keys[1]].\
+                  split()[1].split['-'][0]][string[keys[-1]]] += 1
+
+res = max(hour_n_drinks, key = lambda x: sum(hour_n_drinks[i] for i in hour_n_drinks))
+poss = [
+    len(data), 
+    sum(sm_cash_drinks[i] for i in sm_cash_drinks),
+    max(sm_cash_drinks, key = lambda x: sm_cash_drinks[x]),
+    mon03_cash,
+    max(card_vs_cash),
+    sum(sm_cash_drinks[i] for i in sm_cash_drinks) / len(data),
+    res, max(hour_n_drinks[res], key = lambda x: hour_n_drinks[res][x])
+    ]
+
+
+ans_text = f'''
+Строк в файле: {poss[0]}
+Общая выручка:  {poss[1]}
+Самый доходный напиток: {poss[2]}
+Выручка в марте: {poss[3]}
+В честной схватке налички и карты победила {'карта' if poss[4][1] == 'card' else 'наличка'} с {poss[4][0]} оплатами!!! поздравим победителя
+Средний чек: poss[5]
+
+Ответ на исследовательский вопрос:
+чаще всего заказы берут в {res[0]} часов. самый популярный в этот час напиток - {res[1]}
+'''
+
+with open('results/answers.txt', 'w', encoding="utf-8") as answers:
+    answers.write(ans_text)
+
+
+    
