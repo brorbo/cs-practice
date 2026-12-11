@@ -13,7 +13,9 @@ date,datetime,cash_type,money,coffee_name
 2025-02-08,2025-02-08 13:05:00,card,35.0,Cappuccino
 '''
 
-data = load(test_csv)
+with open('data.csv', encoding='utf-8') as file:
+    data = load(file.read())    
+
 keys = [i for i in data[0]]
 sm_cash_drinks = defaultdict(float)
 mon03_cash = 0
@@ -23,7 +25,7 @@ hour_n_drinks = {i: defaultdict(int) for i in range(0, 24)}
 for string in data:
     sm_cash_drinks[string[keys[-1]]] += float(string[keys[3]])
     if string[keys[0]].split('-')[1] == '03':
-        mon03_cash += string[keys[3]]
+        mon03_cash += float(string[keys[3]])
     if string[keys[2]] == 'card': card_vs_cash[0][0] += 1
     else: card_vs_cash[1][0] += 1
     hour_n_drinks[int(string[keys[1]].\
