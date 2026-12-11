@@ -62,7 +62,7 @@ with open('results/answers.txt', 'w', encoding="utf-8") as answers:
 
 
 #________________________________________________________________________#
-#                                                                        #
+#                                 numpy                                  #
 
 values = np.array([float(string['money']) for string in data])
 print(values.shape)
