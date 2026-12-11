@@ -1,5 +1,6 @@
 from load_data import load
 from collections import defaultdict
+import numpy as np
 
 test_csv = '''
 date,datetime,cash_type,money,coffee_name
@@ -60,4 +61,25 @@ with open('results/answers.txt', 'w', encoding="utf-8") as answers:
     answers.write(ans_text)
 
 
-    
+#________________________________________________________________________#
+#                                                                        #
+
+values = np.array([float(string['money']) for string in data])
+print(values.shape)
+
+print(values.mean(), values.max())
+
+above_average = values[values > values.mean()]
+print(len(above_average)) # сколько значений выше среднего
+
+table = np.array([
+                  [x, sum(hour_n_drinks[x][i] for i in hour_n_drinks[x])]
+                  for x in hour_n_drinks
+                  ])
+# часы и их общее кол во заказов
+print(table.shape)
+print(table[:3, :2])
+
+
+
+
