@@ -86,14 +86,16 @@ print(table[:3, :2])
 #                               matpolib                                 #
 
 
-fig, ax = plt.subplots()
+fig, ax = plt.subplots(figsize=(12, 6))
 ax.bar(
     [i for i in sm_cash_drinks],
     [sm_cash_drinks[i] for i in sm_cash_drinks]
 )
-ax.set_title("Выручка по категориям")
+ax.set_title("Выручка по напиткам")
 ax.set_xlabel("Категория")
-ax.set_ylabel("Выручка, руб.")
+ax.set_ylabel("Выручка, доллары")
+ax.tick_params(axis='x', labelrotation=60)
+
 fig.savefig("charts/by_category.png", dpi=160, bbox_inches="tight")
 
 
