@@ -73,58 +73,57 @@ with open('results/answers.txt', 'w', encoding="utf-8") as answers:
 #                                 numpy                                  #
 
 values = np.array([float(string['money']) for string in data])
-##print(values.shape)
+print(values.shape)
 
-##print(values.mean(), values.max())
+print(values.mean(), values.max())
 
 above_average = values[values > values.mean()]
-##print(len(above_average))
-                                # сколько значений выше среднего
+print(len(above_average)) # сколько значений выше среднего
 
 table = np.array([
                   [x, sum(hour_n_drinks[x][i] for i in hour_n_drinks[x])]
                   for x in hour_n_drinks
                   ])
 # часы и их общее кол во заказов
-##print(table.shape)
-##print(table[:3, :2])
+print(table.shape)
+print(table[:3, :2])
 
 
 #________________________________________________________________________#
 #                               matpolib                                 #
 
 
-##fig, ax = plt.subplots(figsize=(12, 6))
-##ax.bar(
-##    [i for i in sm_cash_drinks],
-##    [sm_cash_drinks[i] for i in sm_cash_drinks]
-##)
-##ax.set_title("Выручка по напиткам")
-##ax.set_xlabel("Категория")
-##ax.set_ylabel("Выручка, $")
-##ax.tick_params(axis='x', labelrotation=60)
-##
-##fig.savefig("charts/by_category.png", dpi=160, bbox_inches="tight")
-##
+fig, ax = plt.subplots(figsize=(12, 6))
+ax.bar(
+    [i for i in sm_cash_drinks],
+    [sm_cash_drinks[i] for i in sm_cash_drinks]
+)
+ax.set_title("Выручка по напиткам")
+ax.set_xlabel("Категория")
+ax.set_ylabel("Выручка, $")
+ax.tick_params(axis='x', labelrotation=60)
 
-##fig, ax = plt.subplots(figsize=(12, 6))
-##ax.plot(
-##    [i for i in hour_n_drinks],
-##    [sum(hour_n_drinks[x][i] for i in hour_n_drinks[x]) for x in hour_n_drinks]
-##    )
-##ax.set_title("Суммарная вырочка по часам")
-##ax.set_xlabel("Час")
-##ax.set_ylabel("Суммарная выручка, $")
-##fig.savefig("charts/summ_by_hours.png", dpi=160, bbox_inches="tight")
-##
+fig.savefig("charts/by_category.png", dpi=160, bbox_inches="tight")
 
-##fig, ax = plt.subplots()
-##ax.hist(taxes)
-##ax.set_title("Чеки заказов")
-##ax.set_xlabel("Количество заказов")
-##ax.set_ylabel("Сумма, $")
-##
-##fig.savefig("charts/price_distribution_.png", dpi=160, bbox_inches="tight")
+
+fig, ax = plt.subplots(figsize=(12, 6))
+ax.plot(
+    [i for i in hour_n_drinks],
+    [sum(hour_n_drinks[x][i] for i in hour_n_drinks[x]) for x in hour_n_drinks]
+    )
+ax.set_title("Суммарная вырочка по часам")
+ax.set_xlabel("Час")
+ax.set_ylabel("Суммарная выручка, $")
+fig.savefig("charts/summ_by_hours.png", dpi=160, bbox_inches="tight")
+
+
+fig, ax = plt.subplots()
+ax.hist(taxes)
+ax.set_title("Чеки заказов")
+ax.set_xlabel("Количество заказов")
+ax.set_ylabel("Сумма, $")
+
+fig.savefig("charts/price_distribution_.png", dpi=160, bbox_inches="tight")
 
 
 fig, ax = plt.subplots()
@@ -132,7 +131,6 @@ ax.scatter(day_min[0], day_min[1], s = 5)
 ax.set_title("Заказы по дню/минуте")
 ax.set_xlabel("День")
 ax.set_ylabel("Минута")
-
 
 fig.savefig("charts/purchases_by_minute.png", dpi=160, bbox_inches="tight")
 
