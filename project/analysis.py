@@ -24,6 +24,7 @@ mon03_cash = 0
 card_vs_cash = [[0, 'card'], [0, 'cash']]
 hour_n_drinks = {i: defaultdict(int) for i in range(0, 24)}
 taxes = []
+day_min = [[], []]
 
 for string in data:
     sm_cash_drinks[string[keys[-1]]] += float(string[keys[3]])
@@ -34,6 +35,10 @@ for string in data:
     hour_n_drinks[int(string[keys[1]].\
                   split()[1].split(':')[0])][string[keys[-1]]] += 1
     taxes += [string[keys[3]]]
+    day_min[0] += [int(string[keys[0]].split('-')[2])]
+    day_min[1] += [int(string[keys[1]].split()[1].split(':')[0])*60 + \
+                   int(string[keys[1]].split()[1].split(':')[1])]
+
 
 res = max(hour_n_drinks, \
           key = lambda x: sum(hour_n_drinks[x][i] for i in hour_n_drinks[x]))
@@ -113,15 +118,21 @@ table = np.array([
 ##fig.savefig("charts/summ_by_hours.png", dpi=160, bbox_inches="tight")
 ##
 
+##fig, ax = plt.subplots()
+##ax.hist(taxes)
+##ax.set_title("Чеки заказов")
+##ax.set_xlabel("Количество заказов")
+##ax.set_ylabel("Сумма, $")
+##
+##fig.savefig("charts/price_distribution_.png", dpi=160, bbox_inches="tight")
+
+
 fig, ax = plt.subplots()
-ax.hist(taxes)
-ax.set_title("Чеки заказов")
-ax.set_xlabel("Количество заказов")
-ax.set_ylabel("Сумма, $")
-
-fig.savefig("charts/price_distribution_.png", dpi=160, bbox_inches="tight")
+ax.scatter(day_min[0], day_min[1], s = 5)
+ax.set_title("Заказы по дню/минуте")
+ax.set_xlabel("День")
+ax.set_ylabel("Минута")
 
 
-
-
+fig.savefig("charts/purchases_by_minute.png", dpi=160, bbox_inches="tight")
 
