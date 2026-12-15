@@ -120,8 +120,8 @@ fig.savefig("charts/summ_by_hours.png", dpi=160, bbox_inches="tight")
 fig, ax = plt.subplots()
 ax.hist(taxes)
 ax.set_title("Чеки заказов")
-ax.set_xlabel("Количество заказов")
-ax.set_ylabel("Сумма, $")
+ax.set_xlabel("Сумма, $")
+ax.set_ylabel("Количество заказов")
 
 fig.savefig("charts/price_distribution_.png", dpi=160, bbox_inches="tight")
 
