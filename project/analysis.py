@@ -1,6 +1,7 @@
 from load_data import load
 from collections import defaultdict
 import numpy as np
+import matplotlib.pyplot as plt
 
 test_csv = '''
 date,datetime,cash_type,money,coffee_name
@@ -79,6 +80,23 @@ table = np.array([
 # часы и их общее кол во заказов
 print(table.shape)
 print(table[:3, :2])
+
+
+#________________________________________________________________________#
+#                               matpolib                                 #
+
+
+fig, ax = plt.subplots()
+ax.bar(
+    [i for i in sm_cash_drinks],
+    [sm_cash_drinks[i] for i in sm_cash_drinks]
+)
+ax.set_title("Выручка по категориям")
+ax.set_xlabel("Категория")
+ax.set_ylabel("Выручка, руб.")
+fig.savefig("charts/by_category.png", dpi=160, bbox_inches="tight")
+
+
 
 
 
