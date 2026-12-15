@@ -15,7 +15,7 @@ date,datetime,cash_type,money,coffee_name
 2025-02-08,2025-02-08 13:05:00,card,35.0,Cappuccino
 '''
 
-with open('data.csv', encoding='utf-8') as file:
+with open('../data/source.csv', encoding='utf-8') as file:
     data = load(file.read())    
 
 keys = [i for i in data[0]]
@@ -65,7 +65,7 @@ ans_text = f'''
 чаще всего заказы берут в {poss[-1][0]} часов. самый популярный в этот час напиток - {poss[-1][1]}
 '''
 
-with open('results/answers.txt', 'w', encoding="utf-8") as answers:
+with open('../results/answers.txt', 'w', encoding="utf-8") as answers:
     answers.write(ans_text)
 
 
@@ -103,7 +103,7 @@ ax.set_xlabel("Категория")
 ax.set_ylabel("Выручка, $")
 ax.tick_params(axis='x', labelrotation=60)
 
-fig.savefig("charts/by_category.png", dpi=160, bbox_inches="tight")
+fig.savefig("../charts/by_category.png", dpi=160, bbox_inches="tight")
 
 
 fig, ax = plt.subplots(figsize=(12, 6))
@@ -114,7 +114,7 @@ ax.plot(
 ax.set_title("Суммарная вырочка по часам")
 ax.set_xlabel("Час")
 ax.set_ylabel("Суммарная выручка, $")
-fig.savefig("charts/summ_by_hours.png", dpi=160, bbox_inches="tight")
+fig.savefig("../charts/summ_by_hours.png", dpi=160, bbox_inches="tight")
 
 
 fig, ax = plt.subplots()
@@ -123,7 +123,7 @@ ax.set_title("Чеки заказов")
 ax.set_xlabel("Сумма, $")
 ax.set_ylabel("Количество заказов")
 
-fig.savefig("charts/price_distribution_.png", dpi=160, bbox_inches="tight")
+fig.savefig("../charts/price_distribution_.png", dpi=160, bbox_inches="tight")
 
 
 fig, ax = plt.subplots()
@@ -132,5 +132,5 @@ ax.set_title("Заказы по дню/минуте")
 ax.set_xlabel("День")
 ax.set_ylabel("Минута")
 
-fig.savefig("charts/purchases_by_minute.png", dpi=160, bbox_inches="tight")
+fig.savefig("../charts/purchases_by_minute.png", dpi=160, bbox_inches="tight")
 

@@ -8,5 +8,9 @@ https://www.kaggle.com/datasets/ihelon/coffee-sales?resource=download (ссыл�
 
 
 
+программа запускается запуском кода scr/analysis.py
+
+
+
 ВОПРОС: В какой час берут больше всего заказов, и какой напиток в этот период самый популярный
 
